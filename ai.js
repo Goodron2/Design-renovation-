@@ -345,7 +345,7 @@ function insertFiguresHtml(html, figures) {
 /** Generate a real cover image from the article. Returns an <img> tag or '' (best-effort). */
 async function makeCover(title, summary) {
   if (!process.env.OPENROUTER_API_KEY) return '';
-  const model = process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-2.5-flash-image';
+  const model = process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-3.1-flash-lite-image';
   const prompt = `Профессиональная обложка для статьи строительной компании о ремонте под названием "${title}". Тема: ${String(summary || '').slice(0, 240)}. Стиль: современная чистая иллюстрация на тему ремонта и отделки квартир, тёплые нейтральные тона, оранжевый акцент, аккуратные геометричные формы (инструменты, интерьер, материалы). Без текста, без слов, без букв, без логотипов.`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), GENERATION_TIMEOUT_MS);
